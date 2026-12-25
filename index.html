@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-adsense-account" content="ca-pub-1055293481037434" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1055293481037434" crossorigin="anonymous"></script>
+  <meta name="google-site-verification" content="jSpoZsUI3db75m3_UI6K9WshAxmVWZg5zfSP84xsdng" />
+  <title>ValyrianCalc — Tactile Mechanical, Scientific &amp; India GST Calculator</title>
+  <meta name="description" content="Free tactile mechanical keycap calculator by Valyriancipher with real synthesized Thocky, Clicky MX Blue, and Retro Casio switch audio, 3D key travel, Scientific mode, and instant India GST &amp; Discount keys." />
+  <link rel="canonical" href="https://valyriancipher.github.io/calc/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Anodized Hardware Chassis */
+    .mech-chassis {
+      background: linear-gradient(180deg, #ecebe7 0%, #dfddd7 100%);
+      box-shadow:
+        0 20px 45px -15px rgba(0, 0, 0, 0.16),
+        0 2px 0 0 #ffffff inset,
+        0 -4px 0 0 #c7c4bc inset;
+    }
+    .dark .mech-chassis {
+      background: linear-gradient(180deg, #21211f 0%, #171715 100%);
+      box-shadow:
+        0 24px 50px -15px rgba(0, 0, 0, 0.72),
+        0 1px 0 0 #333330 inset,
+        0 -4px 0 0 #0b0b0a inset;
+    }
+
+    /* Recessed Matte LCD Well */
+    .mech-lcd {
+      background: linear-gradient(180deg, #d8dfd2 0%, #e4eadf 100%);
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.14),
+        inset 0 1px 2px rgba(0, 0, 0, 0.2),
+        0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+    .dark .mech-lcd {
+      background: linear-gradient(180deg, #0d1210 0%, #121916 100%);
+      box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.7),
+        inset 0 1px 2px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Sculpted 3D Mechanical Keycaps */
+    .mech-key {
+      position: relative;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transform: translateY(0px);
+      transition: transform 0.045s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.045s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.08s ease;
+    }
+    .mech-key-num {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f0ec 100%);
+      color: #1c1917;
+      border: 1px solid #d6d3cd;
+      box-shadow: 0 5px 0 #bdb9b0, 0 7px 10px rgba(0, 0, 0, 0.11), inset 0 1px 0 #ffffff;
+    }
+    .dark .mech-key-num {
+      background: linear-gradient(180deg, #32322f 0%, #262624 100%);
+      color: #f5f5f4;
+      border: 1px solid #3f3f3b;
+      box-shadow: 0 5px 0 #141413, 0 7px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .mech-key-fn {
+      background: linear-gradient(180deg, #e7e5e0 0%, #d8d5ce 100%);
+      color: #292524;
+      border: 1px solid #c7c3ba;
+      box-shadow: 0 5px 0 #a9a49a, 0 7px 10px rgba(0, 0, 0, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .dark .mech-key-fn {
+      background: linear-gradient(180deg, #292926 0%, #1f1f1d 100%);
+      color: #d6d3d1;
+      border: 1px solid #383834;
+      box-shadow: 0 5px 0 #10100f, 0 7px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .mech-key-op {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: 1px solid #047857;
+      box-shadow: 0 5px 0 #065f46, 0 7px 12px rgba(5, 150, 105, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .dark .mech-key-op {
+      background: linear-gradient(180deg, #059669 0%, #047857 100%);
+      color: #ecfdf5;
+      border: 1px solid #10b981;
+      box-shadow: 0 5px 0 #022c22, 0 7px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .mech-key-ac {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      border: 1px solid #b91c1c;
+      box-shadow: 0 5px 0 #991b1b, 0 7px 12px rgba(220, 38, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .mech-key-eq {
+      background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      border: 1px solid #c2410c;
+      box-shadow: 0 5px 0 #9a3412, 0 7px 14px rgba(234, 88, 12, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* Physical Bottom-Out Depressed State (Mouse, Touch, & Keyboard Synced) */
+    .mech-key:active,
+    .mech-key.is-pressed {
+      transform: translateY(4px);
+      filter: brightness(0.97);
+    }
+    .mech-key-num:active, .mech-key-num.is-pressed { box-shadow: 0 1px 0 #bdb9b0, 0 2px 3px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(0,0,0,0.06); }
+    .dark .mech-key-num:active, .dark .mech-key-num.is-pressed { box-shadow: 0 1px 0 #141413, 0 2px 4px rgba(0, 0, 0, 0.5); }
+    .mech-key-fn:active, .mech-key-fn.is-pressed { box-shadow: 0 1px 0 #a9a49a, 0 2px 3px rgba(0, 0, 0, 0.12); }
+    .dark .mech-key-fn:active, .dark .mech-key-fn.is-pressed { box-shadow: 0 1px 0 #10100f, 0 2px 4px rgba(0, 0, 0, 0.5); }
+    .mech-key-op:active, .mech-key-op.is-pressed { box-shadow: 0 1px 0 #065f46, 0 2px 4px rgba(5, 150, 105, 0.25); }
+    .dark .mech-key-op:active, .dark .mech-key-op.is-pressed { box-shadow: 0 1px 0 #022c22, 0 2px 4px rgba(0, 0, 0, 0.5); }
+    .mech-key-ac:active, .mech-key-ac.is-pressed { box-shadow: 0 1px 0 #991b1b, 0 2px 4px rgba(220, 38, 38, 0.25); }
+    .mech-key-eq:active, .mech-key-eq.is-pressed { box-shadow: 0 1px 0 #9a3412, 0 2px 4px rgba(234, 88, 12, 0.25); }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+<body class="bg-[#F4F3EF] text-stone-900 dark:bg-[#0E0E0D] dark:text-stone-100 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#F4F3EF]/90 dark:bg-[#0E0E0D]/90 border-b border-stone-200 dark:border-stone-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 font-extrabold tracking-tight">
+        <svg class="w-7 h-7 shrink-0 drop-shadow-[0_2px_8px_rgba(30,215,96,0.45)]" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="vcCalcG" cx="35%" cy="30%" r="72%"><stop offset="0%" stop-color="#61f585"/><stop offset="100%" stop-color="#14b852"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="url(#vcCalcG)"/><path d="M21 25L32 42L43 25" fill="none" stroke="#051a0d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="21" r="3.2" fill="#051a0d"/></svg>
+        <span class="text-sm sm:text-base">ValyrianCalc</span>
+        <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-200/80 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Mechanical</span>
+      </div>
+
+      <nav class="hidden sm:flex items-center gap-2 text-xs font-semibold text-stone-600 dark:text-stone-300" aria-label="Ecosystem links">
+        <a href="https://valyriancipher.github.io/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg hover:bg-stone-200/70 dark:hover:bg-stone-800 transition">Store</a>
+        <a href="https://valyriancipher.github.io/clearrupee/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg hover:bg-stone-200/70 dark:hover:bg-stone-800 transition">ClearRupee ↗</a>
+        <a href="https://valyriancipher.github.io/picks/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg hover:bg-stone-200/70 dark:hover:bg-stone-800 transition">ValyrianPicks ↗</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://www.buymeacoffee.com/valyriancipher" target="_blank" rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-stone-950 transition">
+          Buy Me a Coffee
+        </a>
+        <button id="themeToggle" type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-200/80 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 transition">
+          Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+    <!-- Mode + Mechanical Switch Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="inline-flex p-1 rounded-xl bg-stone-200/80 dark:bg-stone-900 border border-stone-300/60 dark:border-stone-800" role="tablist">
+        <button type="button" data-mode="standard" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-stone-900 text-white dark:bg-white dark:text-stone-900">Standard</button>
+        <button type="button" data-mode="scientific" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-stone-600 dark:text-stone-300">Scientific</button>
+        <button type="button" data-mode="gst" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-stone-600 dark:text-stone-300">GST &amp; Discount</button>
+      </div>
+
+      <!-- Mechanical Switch Selector & Mute -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+          <span class="pl-2 pr-1 text-[10px] font-mono uppercase font-bold text-stone-400">Switch:</span>
+          <button type="button" data-switch="thock" class="switch-btn px-2.5 py-1 rounded-lg font-bold bg-orange-600 text-white transition">Thocky</button>
+          <button type="button" data-switch="blue" class="switch-btn px-2.5 py-1 rounded-lg font-bold text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition">MX Blue</button>
+          <button type="button" data-switch="casio" class="switch-btn px-2.5 py-1 rounded-lg font-bold text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition">Retro</button>
+        </div>
+        <button id="soundToggleBtn" type="button" class="px-3 py-1.5 rounded-xl font-bold bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-stone-400 transition">Sound: ON</button>
+        <button id="degRadBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl font-mono font-bold bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-200">DEG</button>
+        <button id="copyResultBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-stone-400 transition">Copy Result</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Mechanical Calculator Chassis -->
+      <section class="lg:col-span-8 mech-chassis rounded-[28px] border border-stone-300/80 dark:border-stone-800 p-4 sm:p-6">
+        <!-- Hardware Top Badge Strip -->
+        <div class="flex items-center justify-between mb-3 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">VC-800 · TACTILE DESK UNIT</span>
+          </div>
+          <!-- Decorative Solar Strip (Classic Desk Calc Touch) -->
+          <div class="flex items-center gap-0.5 px-1.5 py-1 rounded-md bg-stone-800 dark:bg-stone-950 border border-stone-600/50" aria-hidden="true">
+            <span class="w-3 h-2.5 bg-amber-950/90 border-r border-stone-700"></span>
+            <span class="w-3 h-2.5 bg-amber-950/90 border-r border-stone-700"></span>
+            <span class="w-3 h-2.5 bg-amber-950/90 border-r border-stone-700"></span>
+            <span class="w-3 h-2.5 bg-amber-950/90"></span>
+          </div>
+        </div>
+
+        <!-- Recessed LCD Display -->
+        <div class="mech-lcd rounded-2xl border border-stone-400/50 dark:border-stone-800 p-4 sm:p-5 mb-4 text-right min-h-[118px] flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] font-mono text-stone-600 dark:text-emerald-500/70">
+            <span id="statusHint">Thocky switches armed · Type or click</span>
+            <span id="memoryIndicator" class="hidden px-1.5 py-0.5 rounded bg-stone-900/10 dark:bg-emerald-500/20 text-stone-900 dark:text-emerald-300 font-bold">M</span>
+          </div>
+          <div id="exprDisplay" class="font-mono text-sm sm:text-base text-stone-600 dark:text-emerald-400/75 truncate min-h-[24px]"></div>
+          <div id="mainDisplay" class="font-mono text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-emerald-300 overflow-x-auto no-scrollbar">0</div>
+        </div>
+
+        <!-- GST & Discount Quick Bar (visible in GST mode) -->
+        <div id="gstPanel" class="hidden mb-4 space-y-2.5 rounded-2xl bg-white/75 dark:bg-stone-900/75 border border-stone-300/70 dark:border-stone-800 p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">India GST Quick Keys</span>
+            <span id="gstBreakdown" class="text-[11px] font-mono text-stone-600 dark:text-stone-300">Enter base price &amp; tap a slab</span>
+          </div>
+          <div class="grid grid-cols-5 gap-2 text-xs font-mono font-bold">
+            <button type="button" data-gst="3" class="gst-add mech-key mech-key-op py-2 rounded-xl">+3%</button>
+            <button type="button" data-gst="5" class="gst-add mech-key mech-key-op py-2 rounded-xl">+5%</button>
+            <button type="button" data-gst="12" class="gst-add mech-key mech-key-op py-2 rounded-xl">+12%</button>
+            <button type="button" data-gst="18" class="gst-add mech-key mech-key-op py-2 rounded-xl">+18%</button>
+            <button type="button" data-gst="28" class="gst-add mech-key mech-key-op py-2 rounded-xl">+28%</button>
+          </div>
+          <div class="grid grid-cols-5 gap-2 text-xs font-mono font-bold">
+            <button type="button" data-gst="3" class="gst-rem mech-key mech-key-fn py-2 rounded-xl">-3%</button>
+            <button type="button" data-gst="5" class="gst-rem mech-key mech-key-fn py-2 rounded-xl">-5%</button>
+            <button type="button" data-gst="12" class="gst-rem mech-key mech-key-fn py-2 rounded-xl">-12%</button>
+            <button type="button" data-gst="18" class="gst-rem mech-key mech-key-fn py-2 rounded-xl">-18%</button>
+            <button type="button" data-gst="28" class="gst-rem mech-key mech-key-fn py-2 rounded-xl">-28%</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-[11px] font-bold text-stone-600 dark:text-stone-300">Quick Discount:</span>
+            <button type="button" data-disc="10" class="disc-btn mech-key mech-key-num px-3 py-1 rounded-lg text-xs font-bold">-10%</button>
+            <button type="button" data-disc="20" class="disc-btn mech-key mech-key-num px-3 py-1 rounded-lg text-xs font-bold">-20%</button>
+            <button type="button" data-disc="30" class="disc-btn mech-key mech-key-num px-3 py-1 rounded-lg text-xs font-bold">-30%</button>
+            <button type="button" data-disc="50" class="disc-btn mech-key mech-key-num px-3 py-1 rounded-lg text-xs font-bold">-50%</button>
+          </div>
+        </div>
+
+        <!-- Scientific Keycap Bank (visible in Scientific mode) -->
+        <div id="sciPanel" class="hidden grid grid-cols-5 gap-2.5 mb-3.5 text-xs sm:text-sm font-mono font-bold">
+          <button type="button" data-fn="sin" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">sin</button>
+          <button type="button" data-fn="cos" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">cos</button>
+          <button type="button" data-fn="tan" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">tan</button>
+          <button type="button" data-fn="log" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">log</button>
+          <button type="button" data-fn="ln" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">ln</button>
+          <button type="button" data-fn="sqrt" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">√x</button>
+          <button type="button" data-fn="sq" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">x²</button>
+          <button type="button" data-val="^" data-k="^" class="key-btn mech-key mech-key-fn py-2.5 rounded-xl">xʸ</button>
+          <button type="button" data-val="(" data-k="(" class="key-btn mech-key mech-key-fn py-2.5 rounded-xl">(</button>
+          <button type="button" data-val=")" data-k=")" class="key-btn mech-key mech-key-fn py-2.5 rounded-xl">)</button>
+          <button type="button" data-fn="pi" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">π</button>
+          <button type="button" data-fn="e" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">e</button>
+          <button type="button" data-fn="fact" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">n!</button>
+          <button type="button" data-fn="inv" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">1/x</button>
+          <button type="button" data-fn="abs" class="sci-btn mech-key mech-key-fn py-2.5 rounded-xl">|x|</button>
+        </div>
+
+        <!-- Memory Strip -->
+        <div class="grid grid-cols-4 gap-2.5 mb-3.5 text-xs font-mono font-bold">
+          <button type="button" data-mem="MC" class="mem-btn mech-key mech-key-fn py-2 rounded-xl">MC</button>
+          <button type="button" data-mem="MR" class="mem-btn mech-key mech-key-fn py-2 rounded-xl">MR</button>
+          <button type="button" data-mem="M+" class="mem-btn mech-key mech-key-fn py-2 rounded-xl">M+</button>
+          <button type="button" data-mem="M-" class="mem-btn mech-key mech-key-fn py-2 rounded-xl">M-</button>
+        </div>
+
+        <!-- Main Sculpted 3D Keypad -->
+        <div class="grid grid-cols-4 gap-3 text-lg sm:text-xl font-bold">
+          <button type="button" data-act="clear" data-k="Escape" class="act-btn mech-key mech-key-ac py-3.5 sm:py-4 rounded-2xl">AC</button>
+          <button type="button" data-act="back" data-k="Backspace" class="act-btn mech-key mech-key-fn py-3.5 sm:py-4 rounded-2xl">⌫</button>
+          <button type="button" data-act="pct" data-k="%" class="act-btn mech-key mech-key-fn py-3.5 sm:py-4 rounded-2xl">%</button>
+          <button type="button" data-val="/" data-k="/" class="key-btn mech-key mech-key-op py-3.5 sm:py-4 rounded-2xl">÷</button>
+
+          <button type="button" data-val="7" data-k="7" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">7</button>
+          <button type="button" data-val="8" data-k="8" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">8</button>
+          <button type="button" data-val="9" data-k="9" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">9</button>
+          <button type="button" data-val="*" data-k="*" class="key-btn mech-key mech-key-op py-3.5 sm:py-4 rounded-2xl">×</button>
+
+          <button type="button" data-val="4" data-k="4" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">4</button>
+          <button type="button" data-val="5" data-k="5" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">5</button>
+          <button type="button" data-val="6" data-k="6" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">6</button>
+          <button type="button" data-val="-" data-k="-" class="key-btn mech-key mech-key-op py-3.5 sm:py-4 rounded-2xl">−</button>
+
+          <button type="button" data-val="1" data-k="1" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">1</button>
+          <button type="button" data-val="2" data-k="2" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">2</button>
+          <button type="button" data-val="3" data-k="3" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">3</button>
+          <button type="button" data-val="+" data-k="+" class="key-btn mech-key mech-key-op py-3.5 sm:py-4 rounded-2xl">+</button>
+
+          <button type="button" data-act="sign" class="act-btn mech-key mech-key-fn py-3.5 sm:py-4 rounded-2xl">±</button>
+          <button type="button" data-val="0" data-k="0" class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">0</button>
+          <button type="button" data-val="." data-k="." class="key-btn mech-key mech-key-num py-3.5 sm:py-4 rounded-2xl">.</button>
+          <button type="button" data-act="eval" data-k="Enter" class="act-btn mech-key mech-key-eq py-3.5 sm:py-4 rounded-2xl">=</button>
+        </div>
+      </section>
+
+      <!-- History Tape & Ecosystem Shortcuts -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-stone-500">History Tape</h2>
+            <button id="clearHistoryBtn" type="button" class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline">Clear</button>
+          </div>
+          <ul id="historyList" class="space-y-2 max-h-[300px] overflow-y-auto text-sm">
+            <li class="text-xs text-stone-400 py-6 text-center">Your calculations will appear here. Click any item to reuse it.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-4 sm:p-5 space-y-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-stone-500">More Free India Tools</h2>
+          <a href="https://valyriancipher.github.io/clearrupee/" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition">
+            <p class="text-xs font-bold">ClearRupee Money Hub ↗</p>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400">No-Cost EMI GST Trap, AC Bill, Gold GST &amp; Salary</p>
+          </a>
+          <a href="https://valyriancipher.github.io/picks/" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition">
+            <p class="text-xs font-bold">ValyrianPicks Storefront ↗</p>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400">Curated Amazon.in, Tata CLiQ, boAt &amp; Noise deals</p>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-stone-200 dark:border-stone-800 py-6 text-center text-xs text-stone-500 dark:text-stone-400">
+    Built by <a href="https://valyriancipher.github.io/" target="_blank" rel="noopener noreferrer" class="font-semibold underline">Valyriancipher</a> · Tactile Mechanical Web Calculator
+  </footer>
+
+  <script>
+    // =========================================================================
+    // MECHANICAL SWITCH ACOUSTIC ENGINE (Web Audio API — 0ms Latency, No MP3s)
+    // =========================================================================
+    let audioCtx = null;
+    let noiseBuffer = null;
+    let soundEnabled = true;
+    let switchProfile = 'thock'; // 'thock' | 'blue' | 'casio'
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+        // Pre-generate 0.12s white noise buffer for tactile transient bursts
+        const sr = audioCtx.sampleRate;
+        const len = Math.floor(sr * 0.12);
+        noiseBuffer = audioCtx.createBuffer(1, len, sr);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playMechanicalSound(kind = 'num', phase = 'down') {
+      if (!soundEnabled) return;
+      const ctx = ensureAudio();
+      if (!ctx || !noiseBuffer) return;
+
+      const now = ctx.currentTime;
+      // Subtle ±3.5% natural micro-variation so rapid typing feels physically real
+      const jitter = 0.965 + Math.random() * 0.07;
+
+      // Keycap mass / pitch multiplier by key type
+      let mass = 1.0;
+      if (kind === 'eq') mass = 0.74;       // heavy stabilized 2U spacebar thock
+      else if (kind === 'op') mass = 0.90;  // slightly deeper modifier key
+      else if (kind === 'ac') mass = 1.18;  // crisp high reset tap
+
+      if (phase === 'up') {
+        // Soft upstroke keycap return clack
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuffer;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime((switchProfile === 'blue' ? 3200 : 1850) * jitter, now);
+        bp.Q.setValueAtTime(2.2, now);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.022);
+        src.connect(bp); bp.connect(gain); gain.connect(ctx.destination);
+        src.start(now);
+        src.stop(now + 0.026);
+        return;
+      }
+
+      // Optional subtle mobile haptic vibration
+      if (navigator.vibrate) {
+        try { navigator.vibrate(kind === 'eq' ? 18 : 10); } catch (e) {}
+      }
+
+      if (switchProfile === 'thock') {
+        // 1. Deep woody bottom-out body resonance (lubed PBT keycap + foam thock)
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(230 * mass * jitter, now);
+        osc.frequency.exponentialRampToValueAtTime(68 * mass, now + 0.055);
+        const bodyGain = ctx.createGain();
+        bodyGain.gain.setValueAtTime(kind === 'eq' ? 0.55 : 0.40, now);
+        bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.068);
+        osc.connect(bodyGain); bodyGain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.072);
+
+        // 2. Low-passed stem bottom-out impact transient
+        const nSrc = ctx.createBufferSource();
+        nSrc.buffer = noiseBuffer;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1450 * jitter, now);
+        lp.Q.setValueAtTime(1.4, now);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(kind === 'eq' ? 0.42 : 0.30, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+        nSrc.connect(lp); lp.connect(nGain); nGain.connect(ctx.destination);
+        nSrc.start(now); nSrc.stop(now + 0.04);
+
+      } else if (switchProfile === 'blue') {
+        // 1. Crisp Cherry MX Blue metallic click jacket snap (3.8kHz high-pass impulse)
+        const clickSrc = ctx.createBufferSource();
+        clickSrc.buffer = noiseBuffer;
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'bandpass';
+        hp.frequency.setValueAtTime(4100 * jitter, now);
+        hp.Q.setValueAtTime(3.0, now);
+        const cGain = ctx.createGain();
+        cGain.gain.setValueAtTime(0.42, now);
+        cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
+        clickSrc.connect(hp); hp.connect(cGain); cGain.connect(ctx.destination);
+        clickSrc.start(now); clickSrc.stop(now + 0.02);
+
+        // 2. Plastic housing bottom-out 10ms after the click jacket
+        const t2 = now + 0.009;
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(310 * mass * jitter, t2);
+        osc.frequency.exponentialRampToValueAtTime(110 * mass, t2 + 0.038);
+        const bGain = ctx.createGain();
+        bGain.gain.setValueAtTime(0.28, t2);
+        bGain.gain.exponentialRampToValueAtTime(0.001, t2 + 0.044);
+        osc.connect(bGain); bGain.connect(ctx.destination);
+        osc.start(t2); osc.stop(t2 + 0.048);
+
+      } else {
+        // Retro 1980s Casio Desktop Mechanical Spring Clack
+        const nSrc = ctx.createBufferSource();
+        nSrc.buffer = noiseBuffer;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1950 * mass * jitter, now);
+        bp.Q.setValueAtTime(2.6, now);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.38, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+        nSrc.connect(bp); bp.connect(nGain); nGain.connect(ctx.destination);
+        nSrc.start(now); nSrc.stop(now + 0.032);
+
+        const osc = ctx.createOscillator();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(420 * mass * jitter, now);
+        osc.frequency.exponentialRampToValueAtTime(150 * mass, now + 0.028);
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(900, now);
+        const oGain = ctx.createGain();
+        oGain.gain.setValueAtTime(0.14, now);
+        oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.034);
+        osc.connect(lp); lp.connect(oGain); oGain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.038);
+      }
+    }
+
+    function keyKindForEl(el) {
+      if (el.classList.contains('mech-key-eq')) return 'eq';
+      if (el.classList.contains('mech-key-op')) return 'op';
+      if (el.classList.contains('mech-key-ac')) return 'ac';
+      return 'num';
+    }
+
+    // Attach pointerdown / pointerup real mechanical audio to every .mech-key
+    document.querySelectorAll('.mech-key').forEach(btn => {
+      btn.addEventListener('pointerdown', () => {
+        playMechanicalSound(keyKindForEl(btn), 'down');
+      });
+      btn.addEventListener('pointerup', () => {
+        playMechanicalSound(keyKindForEl(btn), 'up');
+      });
+    });
+
+    // Switch selector & sound toggle
+    document.querySelectorAll('.switch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchProfile = btn.dataset.switch;
+        document.querySelectorAll('.switch-btn').forEach(b => {
+          b.className = 'switch-btn px-2.5 py-1 rounded-lg font-bold text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition';
+        });
+        btn.className = 'switch-btn px-2.5 py-1 rounded-lg font-bold bg-orange-600 text-white transition';
+        const labels = { thock: 'Thocky switches armed', blue: 'MX Blue clicky switches armed', casio: 'Retro Casio switches armed' };
+        statusEl.textContent = labels[switchProfile] + ' · Type or click';
+        playMechanicalSound('eq', 'down');
+        setTimeout(() => playMechanicalSound('eq', 'up'), 65);
+      });
+    });
+
+    const soundBtn = document.getElementById('soundToggleBtn');
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? 'Sound: ON' : 'Sound: OFF';
+      if (soundEnabled) playMechanicalSound('num', 'down');
+    });
+
+    // =========================================================================
+    // CALCULATOR LOGIC
+    // =========================================================================
+    let expr = '';
+    let lastResult = '0';
+    let justEvaluated = false;
+    let isDeg = true;
+    let memoryVal = 0;
+    let historyItems = [];
+
+    const mainEl = document.getElementById('mainDisplay');
+    const exprEl = document.getElementById('exprDisplay');
+    const statusEl = document.getElementById('statusHint');
+    const memInd = document.getElementById('memoryIndicator');
+    const histList = document.getElementById('historyList');
+    const gstBreakdown = document.getElementById('gstBreakdown');
+
+    function formatNum(num) {
+      if (!Number.isFinite(num)) return 'Error';
+      const rounded = Math.round(num * 1e10) / 1e10;
+      if (Math.abs(rounded) >= 1e12 || (Math.abs(rounded) > 0 && Math.abs(rounded) < 1e-7)) {
+        return rounded.toExponential(6);
+      }
+      return rounded.toLocaleString('en-IN', { maximumFractionDigits: 8 });
+    }
+
+    function prettyExpr(raw) {
+      return raw.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+    }
+
+    function renderDisplay() {
+      exprEl.textContent = prettyExpr(expr);
+      mainEl.textContent = expr ? prettyExpr(expr) : lastResult;
+      memInd.classList.toggle('hidden', memoryVal === 0);
+    }
+
+    function safeEval(raw) {
+      if (!raw) return parseFloat(lastResult.replace(/,/g, '')) || 0;
+      const cleaned = raw.replace(/[^0-9+\-*/().^eE]/g, '').replace(/\^/g, '**');
+      const fn = new Function('"use strict"; return (' + cleaned + ');');
+      return fn();
+    }
+
+    function pushHistory(label, valStr) {
+      historyItems.unshift({ label, valStr });
+      if (historyItems.length > 25) historyItems.pop();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      if (!historyItems.length) {
+        histList.innerHTML = '<li class="text-xs text-stone-400 py-6 text-center">Your calculations will appear here. Click any item to reuse it.</li>';
+        return;
+      }
+      histList.innerHTML = historyItems.map((it, idx) =>
+        '<li><button type="button" data-hidx="' + idx + '" class="hist-pick w-full text-right p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 hover:bg-stone-100 dark:hover:bg-stone-800 transition">' +
+          '<div class="text-[11px] font-mono text-stone-500 truncate">' + it.label + '</div>' +
+          '<div class="text-sm font-mono font-bold text-stone-900 dark:text-white">= ' + it.valStr + '</div>' +
+        '</button></li>'
+      ).join('');
+      histList.querySelectorAll('.hist-pick').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = historyItems[parseInt(btn.dataset.hidx, 10)];
+          if (!item) return;
+          playMechanicalSound('num', 'down');
+          expr = item.valStr.replace(/,/g, '');
+          lastResult = item.valStr;
+          justEvaluated = false;
+          renderDisplay();
+        });
+      });
+    }
+
+    function appendVal(v) {
+      const isOp = ['+', '-', '*', '/', '^'].includes(v);
+      if (justEvaluated && !isOp) {
+        expr = '';
+      } else if (justEvaluated && isOp) {
+        expr = lastResult.replace(/,/g, '');
+      }
+      justEvaluated = false;
+      expr += v;
+      renderDisplay();
+    }
+
+    function evaluateExpr() {
+      if (!expr) return;
+      try {
+        const res = safeEval(expr);
+        const formatted = formatNum(res);
+        if (formatted === 'Error') throw new Error('Math error');
+        const label = prettyExpr(expr);
+        lastResult = formatted;
+        exprEl.textContent = label + ' =';
+        mainEl.textContent = formatted;
+        expr = '';
+        justEvaluated = true;
+        pushHistory(label, formatted);
+      } catch (e) {
+        mainEl.textContent = 'Error';
+        statusEl.textContent = 'Check expression syntax';
+      }
+    }
+
+    function currentNumeric() {
+      try {
+        return expr ? safeEval(expr) : (parseFloat(lastResult.replace(/,/g, '')) || 0);
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function applySci(fnName) {
+      if (fnName === 'pi') { appendVal(String(Math.PI.toFixed(8))); return; }
+      if (fnName === 'e') { appendVal(String(Math.E.toFixed(8))); return; }
+      const x = currentNumeric();
+      let res = x;
+      let label = fnName + '(' + formatNum(x) + ')';
+      const rad = isDeg ? (x * Math.PI / 180) : x;
+      if (fnName === 'sin') res = Math.sin(rad);
+      else if (fnName === 'cos') res = Math.cos(rad);
+      else if (fnName === 'tan') res = Math.tan(rad);
+      else if (fnName === 'log') res = Math.log10(x);
+      else if (fnName === 'ln') res = Math.log(x);
+      else if (fnName === 'sqrt') { res = Math.sqrt(x); label = '√(' + formatNum(x) + ')'; }
+      else if (fnName === 'sq') { res = x * x; label = '(' + formatNum(x) + ')²'; }
+      else if (fnName === 'inv') { res = x === 0 ? NaN : 1 / x; label = '1/(' + formatNum(x) + ')'; }
+      else if (fnName === 'abs') { res = Math.abs(x); label = '|' + formatNum(x) + '|'; }
+      else if (fnName === 'fact') {
+        const n = Math.floor(x);
+        if (n < 0 || n > 170) res = NaN;
+        else { res = 1; for (let i = 2; i <= n; i++) res *= i; }
+        label = n + '!';
+      }
+      const formatted = formatNum(res);
+      lastResult = formatted;
+      expr = '';
+      justEvaluated = true;
+      exprEl.textContent = label + ' =';
+      mainEl.textContent = formatted;
+      if (formatted !== 'Error') pushHistory(label, formatted);
+    }
+
+    // Bind keypad buttons
+    document.querySelectorAll('.key-btn').forEach(b => b.addEventListener('click', () => appendVal(b.dataset.val)));
+    document.querySelectorAll('.sci-btn').forEach(b => b.addEventListener('click', () => applySci(b.dataset.fn)));
+
+    document.querySelectorAll('.act-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const act = b.dataset.act;
+        if (act === 'clear') { expr = ''; lastResult = '0'; justEvaluated = false; statusEl.textContent = 'Cleared'; renderDisplay(); }
+        else if (act === 'back') { expr = expr.slice(0, -1); renderDisplay(); }
+        else if (act === 'eval') { evaluateExpr(); }
+        else if (act === 'pct') {
+          const x = currentNumeric() / 100;
+          lastResult = formatNum(x); expr = String(x); justEvaluated = false; renderDisplay();
+        } else if (act === 'sign') {
+          const x = -currentNumeric();
+          lastResult = formatNum(x); expr = String(x); justEvaluated = false; renderDisplay();
+        }
+      });
+    });
+
+    // Memory buttons
+    document.querySelectorAll('.mem-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const m = b.dataset.mem;
+        if (m === 'MC') memoryVal = 0;
+        else if (m === 'MR') { expr = String(memoryVal); lastResult = formatNum(memoryVal); }
+        else if (m === 'M+') memoryVal += currentNumeric();
+        else if (m === 'M-') memoryVal -= currentNumeric();
+        renderDisplay();
+      });
+    });
+
+    // GST & Discount buttons
+    document.querySelectorAll('.gst-add').forEach(b => {
+      b.addEventListener('click', () => {
+        const pct = parseFloat(b.dataset.gst);
+        const base = currentNumeric();
+        const gst = base * (pct / 100);
+        const total = base + gst;
+        const formatted = formatNum(total);
+        lastResult = formatted; expr = ''; justEvaluated = true;
+        exprEl.textContent = formatNum(base) + ' + ' + pct + '% GST =';
+        mainEl.textContent = formatted;
+        gstBreakdown.textContent = 'Base ₹' + formatNum(base) + ' + GST ₹' + formatNum(gst) + ' (CGST/SGST ₹' + formatNum(gst/2) + ' each)';
+        pushHistory('₹' + formatNum(base) + ' +' + pct + '% GST', formatted);
+      });
+    });
+
+    document.querySelectorAll('.gst-rem').forEach(b => {
+      b.addEventListener('click', () => {
+        const pct = parseFloat(b.dataset.gst);
+        const incl = currentNumeric();
+        const base = incl / (1 + pct / 100);
+        const gst = incl - base;
+        const formatted = formatNum(base);
+        lastResult = formatted; expr = ''; justEvaluated = true;
+        exprEl.textContent = formatNum(incl) + ' excl. ' + pct + '% GST =';
+        mainEl.textContent = formatted;
+        gstBreakdown.textContent = 'Pre-GST ₹' + formatted + ' · Included GST ₹' + formatNum(gst);
+        pushHistory('₹' + formatNum(incl) + ' −' + pct + '% GST', formatted);
+      });
+    });
+
+    document.querySelectorAll('.disc-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const pct = parseFloat(b.dataset.disc);
+        const orig = currentNumeric();
+        const saved = orig * (pct / 100);
+        const finalP = orig - saved;
+        const formatted = formatNum(finalP);
+        lastResult = formatted; expr = ''; justEvaluated = true;
+        exprEl.textContent = formatNum(orig) + ' − ' + pct + '% off =';
+        mainEl.textContent = formatted;
+        gstBreakdown.textContent = 'You save ₹' + formatNum(saved) + ' (' + pct + '% off ₹' + formatNum(orig) + ')';
+        pushHistory('₹' + formatNum(orig) + ' −' + pct + '% off', formatted);
+      });
+    });
+
+    // Mode tabs
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.mode;
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          t.className = 'mode-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-stone-600 dark:text-stone-300';
+        });
+        tab.className = 'mode-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-stone-900 text-white dark:bg-white dark:text-stone-900';
+        document.getElementById('sciPanel').classList.toggle('hidden', mode !== 'scientific');
+        document.getElementById('degRadBtn').classList.toggle('hidden', mode !== 'scientific');
+        document.getElementById('gstPanel').classList.toggle('hidden', mode !== 'gst');
+        playMechanicalSound('op', 'down');
+      });
+    });
+
+    document.getElementById('degRadBtn').addEventListener('click', () => {
+      isDeg = !isDeg;
+      document.getElementById('degRadBtn').textContent = isDeg ? 'DEG' : 'RAD';
+      playMechanicalSound('num', 'down');
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      historyItems = [];
+      renderHistory();
+      playMechanicalSound('ac', 'down');
+    });
+
+    document.getElementById('copyResultBtn').addEventListener('click', () => {
+      const val = mainEl.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = val; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      statusEl.textContent = 'Copied: ' + val;
+      playMechanicalSound('num', 'down');
+    });
+
+    // Keyboard shortcuts WITH physical on-screen keycap depression + mechanical sound!
+    function findKeyEl(k) {
+      const norm = k === '=' ? 'Enter' : k;
+      return document.querySelector('.mech-key[data-k="' + CSS.escape(norm) + '"]');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      const el = findKeyEl(e.key);
+      if (el) {
+        el.classList.add('is-pressed');
+        playMechanicalSound(keyKindForEl(el), 'down');
+      }
+      if (/^[0-9.]$/.test(e.key) || ['+', '-', '*', '/', '(', ')', '^'].includes(e.key)) {
+        e.preventDefault(); appendVal(e.key);
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault(); evaluateExpr();
+      } else if (e.key === 'Backspace') {
+        e.preventDefault(); expr = expr.slice(0, -1); renderDisplay();
+      } else if (e.key === 'Escape') {
+        e.preventDefault(); expr = ''; lastResult = '0'; justEvaluated = false; renderDisplay();
+      } else if (e.key === '%') {
+        e.preventDefault();
+        const x = currentNumeric() / 100;
+        lastResult = formatNum(x); expr = String(x); justEvaluated = false; renderDisplay();
+      }
+    });
+
+    document.addEventListener('keyup', (e) => {
+      const el = findKeyEl(e.key);
+      if (el) {
+        el.classList.remove('is-pressed');
+        playMechanicalSound(keyKindForEl(el), 'up');
+      }
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById('themeToggle');
+    function syncTheme() {
+      themeBtn.textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark';
+    }
+    try { if (localStorage.getItem('valyrian_calc_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    syncTheme();
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('valyrian_calc_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+      playMechanicalSound('op', 'down');
+    });
+
+    renderDisplay();
+  </script>
+</body>
+</html>

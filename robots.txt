@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://valyriancipher.github.io/calc/sitemap.xml
